@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · EMVS</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<main class="auth-shell">
+  <div class="auth-box">
+    <div class="auth-brand">
+      <span class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="10" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          <path d="M12 15v2"/>
+        </svg>
+      </span>
+      <h1>Election Management &amp; Voting System</h1>
+      <p>Sign in to vote, review results, or manage an election.</p>
+    </div>
+
+    <div class="auth-card">
+      <div id="login-error"></div>
+
+      <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="Account type">
+        <button type="button" class="active" data-tab="voter" role="tab" aria-selected="true">Voter</button>
+        <button type="button" data-tab="admin" role="tab" aria-selected="false">Election officer</button>
+      </div>
+
+      <form id="voter-form" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="voter-id">Student ID</label>
+          <input id="voter-id" type="text" inputmode="numeric" placeholder="e.g. 2023110456" required autofocus>
+        </div>
+        <div class="field">
+          <label for="voter-password">Password</label>
+          <input id="voter-password" type="password" placeholder="Enter your password" required>
+        </div>
+        <button class="btn block" type="submit" style="height:42px;margin-top:4px;">Sign in</button>
+        <div class="auth-foot">New voter? <a href="register.html">Create an account</a></div>
+      </form>
+
+      <form id="admin-form" autocomplete="off" hidden novalidate>
+        <div class="field">
+          <label for="admin-id">Officer account</label>
+          <input id="admin-id" type="text" placeholder="e.g. admin" required>
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" placeholder="Enter your password" required>
+        </div>
+        <button class="btn block" type="submit" style="height:42px;margin-top:4px;">Continue</button>
+        <div class="auth-foot">Admin sign-in requires a second verification step.</div>
+      </form>
+
+      <div class="mfa-box" id="mfa-panel">
+        <div class="mfa-target">
+          <span class="icon">2FA</span>
+          <div>
+            <b>Two-step verification</b>
+            <div class="small muted">Code sent to <span id="mfa-target">adm***@example.edu</span></div>
+          </div>
+        </div>
+        <form id="mfa-form" novalidate>
+          <div class="field">
+            <label for="mfa-code">6-digit code</label>
+            <input id="mfa-code" class="mfa-code" type="text" inputmode="numeric" maxlength="6"
+                   autocomplete="one-time-code" placeholder="000000" required>
+            <div class="mfa-hint">Demo verification code: <b>246810</b></div>
+          </div>
+          <button class="btn block" type="submit" style="height:42px;">Verify and continue</button>
+          <button class="btn ghost block" type="button" id="mfa-back" style="margin-top:8px;">Use a different account</button>
+        </form>
+      </div>
+
+      <div class="demo-box">
+        <div class="row">
+          <div><b>Demo voter</b><div class="mono">2023110456 · Vote@2026</div></div>
+          <button class="btn ghost sm" type="button" data-demo="voter">Use</button>
+        </div>
+        <div class="row" style="margin-top:10px;">
+          <div><b>Demo officer</b><div class="mono">admin · Admin@2026 · 246810</div></div>
+          <button class="btn ghost sm" type="button" data-demo="admin">Use</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="auth-note">Course demo · All data is simulated · Sessions expire after 2 hours.</p>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/api-adapter.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/pages/login.js"></script>
+</body>
+</html>
